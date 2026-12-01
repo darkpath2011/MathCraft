@@ -1,0 +1,50 @@
+# MathCraft 运行配置。修改后执行 /math reload。
+# 图像默认竖在玩家视线的正前方，并按下面的视野参数缩放到能看全。
+
+performance: medium
+
+view:
+  # 取景半角（度）。水平 30、垂直 20 落在原版约 70 度视野的内部，四角不会贴边。
+  horizontal-half-angle: 30
+  vertical-half-angle: 20
+  # 图像最远点不超过该格数，避免超出常见客户端视距。
+  max-distance: 48
+  # 图像最近点至少离开眼睛这么远，避免生成在身体里面。
+  min-distance: 4
+
+persist-figures: true
+board-protect: true
+default-radius: 8
+default-step: 0.25
+default-color: red
+# block：曲线用方块搭出来，参数动画会逐帧改方块。particle：只刷粒子。
+default-mode: block
+# 方块动画每帧间隔。4 tick 大约每秒 5 帧，能看清方块在移动。
+block-animation-ticks: 4
+max-expression-length: 200
+undo-history: 20
+# 粒子每隔这么多 tick 重绘一次。尘埃粒子大约存活 1 秒，5 tick 足够连成稳定的线。
+particle-refresh-ticks: 5
+
+profiles:
+  low:
+    particles-per-tick: 200
+    blocks-per-tick: 40
+    max-samples: 2000
+    max-curves: 6
+    max-surfaces: 1
+    animation-period-ticks: 2
+  medium:
+    particles-per-tick: 800
+    blocks-per-tick: 100
+    max-samples: 5000
+    max-curves: 10
+    max-surfaces: 3
+    animation-period-ticks: 1
+  high:
+    particles-per-tick: 2500
+    blocks-per-tick: 250
+    max-samples: 12000
+    max-curves: 20
+    max-surfaces: 6
+    animation-period-ticks: 1

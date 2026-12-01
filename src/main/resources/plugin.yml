@@ -1,0 +1,53 @@
+name: MathCraft
+version: '${project.version}'
+main: dev.mathcraft.MathCraftPlugin
+api-version: '1.21'
+author: MathCraft
+description: Visualize mathematical functions inside Minecraft.
+website: https://github.com/mathcraft/mathcraft
+commands:
+  math:
+    description: Draw and inspect mathematical figures.
+    usage: /math <subcommand>
+    aliases: [mathcraft]
+permissions:
+  mathcraft.*:
+    description: All MathCraft permissions.
+    default: op
+    children:
+      mathcraft.use: true
+      mathcraft.draw: true
+      mathcraft.plot: true
+      mathcraft.experiment: true
+      mathcraft.annotate: true
+      mathcraft.animate: true
+      mathcraft.calc: true
+      mathcraft.board: true
+      mathcraft.admin: true
+  mathcraft.use:
+    description: Use MathCraft commands.
+    default: true
+  mathcraft.draw:
+    description: Draw figures and run experiments.
+    default: true
+  mathcraft.plot:
+    description: Draw curves, surfaces, and related figures.
+    default: true
+  mathcraft.experiment:
+    description: Start a math experiment.
+    default: true
+  mathcraft.annotate:
+    description: Place labels, points, tangents, and area highlights.
+    default: true
+  mathcraft.animate:
+    description: Play parameter animations, including block animations.
+    default: true
+  mathcraft.calc:
+    description: Evaluate expressions, roots, and value tables.
+    default: true
+  mathcraft.board:
+    description: Toggle the teaching grid.
+    default: op
+  mathcraft.admin:
+    description: Reload the plugin and manage every figure.
+    default: op
